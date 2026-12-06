@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">NhapMonAI line-free portfolio visual</title>
-  <desc id="desc">English ASCII-safe SVG visual for NhapMonAI without moving connector lines.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Vietnamese license plate recognition</title>
+  <desc id="desc">Tools used for YOLO training, optical character recognition, and desktop inference.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0f172a" />
@@ -13,24 +13,20 @@
       .chipText { font: 800 15px Segoe UI, Arial, sans-serif; fill: #0f172a; letter-spacing: 0; }
       .caption { font: 700 16px Segoe UI, Arial, sans-serif; fill: #e2e8f0; letter-spacing: 0; }
       .panel { fill: rgba(15,23,42,.54); stroke: rgba(255,255,255,.20); stroke-width: 1.2; }
-      .pulse { animation: pulse 3.4s ease-in-out infinite; transform-origin: center; }
-      .soft { animation: soft 4.8s ease-in-out infinite; transform-origin: center; }
-      @keyframes pulse { 0%, 100% { opacity: .78; transform: scale(.99); } 50% { opacity: 1; transform: scale(1.02); } }
-      @keyframes soft { 0%, 100% { opacity: .68; } 50% { opacity: 1; } }
     </style>
   </defs>
-  <rect width="1200" height="360" rx="26" fill="url(#bg)" />
-  <rect x="38" y="34" width="1124" height="292" rx="22" class="panel" />
-  <text x="72" y="66" class="title">NhapMonAI</text>
-  <text x="72" y="96" class="subtitle">Vietnamese ALPR project using YOLO/PyTorch and OCR/FastALPR with</text>
-  <text x="72" y="124" class="subtitle">Kaggle/IPYNB training evidence, desktop inference and LAN demo.</text>
+  <rect width="1200" height="300" rx="26" fill="url(#bg)" />
+  <rect x="38" y="25" width="1124" height="250" rx="22" class="panel" />
+  <text x="72" y="76" class="title">NhapMonAI</text>
+  <text x="72" y="108" class="subtitle">Vietnamese license plate recognition using YOLO and optical character recognition.</text>
+  <text x="72" y="136" class="subtitle">Kaggle training notebooks, Python desktop inference, and a LAN gate demo.</text>
   <g>
-    <g class="pulse"><rect x="89" y="248" width="190" height="48" rx="16" fill="#e0f2fe" /><text x="184.0" y="278" text-anchor="middle" class="chipText">computer vision</text></g>
-    <g class="pulse"><rect x="297" y="248" width="190" height="48" rx="16" fill="#dcfce7" /><text x="392.0" y="278" text-anchor="middle" class="chipText">kaggle</text></g>
-    <g class="pulse"><rect x="505" y="248" width="190" height="48" rx="16" fill="#fef9c3" /><text x="600.0" y="278" text-anchor="middle" class="chipText">ocr</text></g>
-    <g class="pulse"><rect x="713" y="248" width="190" height="48" rx="16" fill="#fee2e2" /><text x="808.0" y="278" text-anchor="middle" class="chipText">yolo</text></g>
-    <g class="pulse"><rect x="921" y="248" width="190" height="48" rx="16" fill="#dbeafe" /><text x="1016.0" y="278" text-anchor="middle" class="chipText">opencv</text></g>
+    <g><rect x="89" y="166" width="190" height="48" rx="16" fill="#e0f2fe" /><text x="184.0" y="196" text-anchor="middle" class="chipText">PyTorch</text></g>
+    <g><rect x="297" y="166" width="190" height="48" rx="16" fill="#dcfce7" /><text x="392.0" y="196" text-anchor="middle" class="chipText">Kaggle</text></g>
+    <g><rect x="505" y="166" width="190" height="48" rx="16" fill="#fef9c3" /><text x="600.0" y="196" text-anchor="middle" class="chipText">FastALPR</text></g>
+    <g><rect x="713" y="166" width="190" height="48" rx="16" fill="#fee2e2" /><text x="808.0" y="196" text-anchor="middle" class="chipText">YOLO</text></g>
+    <g><rect x="921" y="166" width="190" height="48" rx="16" fill="#dbeafe" /><text x="1016.0" y="196" text-anchor="middle" class="chipText">OpenCV</text></g>
   </g>
-  <rect x="72" y="304" width="1056" height="28" rx="14" fill="rgba(15,23,42,.58)" />
-  <text x="600.0" y="323" text-anchor="middle" class="caption">YOLO detector - OCR normalization - desktop app - LAN gate prototype</text>
+  <rect x="72" y="229" width="1056" height="28" rx="14" fill="rgba(15,23,42,.58)" />
+  <text x="600.0" y="248" text-anchor="middle" class="caption">YOLO detector, OCR normalization, desktop app, and LAN gate prototype</text>
 </svg>

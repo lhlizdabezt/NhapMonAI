@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/alpr-pipeline-motion.gif" alt="Animated ALPR pipeline overview without connector lines" width="900" />
+  <img src="assets/alpr-pipeline-motion.gif" alt="License plate workflow from image or video input through detection, recognition, and a gate demo with a synthetic plate" width="900" />
 </p>
 
 ## Project Summary
@@ -30,8 +30,8 @@
 | Class context | `22DTV_CLC1`, Group 05 |
 | Status | Completed academic prototype and public portfolio archive |
 | Main stack | Python, PyTorch, Ultralytics YOLO, OpenCV, FastALPR, fast-plate-ocr, FFmpeg, Tkinter, Jupyter Notebook, Kaggle, Typst |
-| Maintainer | [Luong Hai Long](https://github.com/lhlizdabezt), Student ID `22207056` |
-| Stable package | [Latest GitHub release](https://github.com/lhlizdabezt/NhapMonAI/releases/latest) |
+| Maintainer | [Luong Hai Long](https://github.com/lhlizdabezt) |
+| Downloads | [Application and report archive](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.3), [current visuals](https://github.com/lhlizdabezt/NhapMonAI/releases/latest) |
 
 ## Scope and Contribution
 
@@ -96,7 +96,7 @@ NhapMonAI/
 |-- Academic_Deliverables/             # Assignment and seminar presentation files
 |-- AppPythonPlateGatePC/              # PlateGate PC LAN demonstration
 |-- AppPythonYOLO_OCR/                 # Desktop app, checkpoints, FFmpeg, notebooks, and outputs
-|-- assets/                            # English, line-free GitHub visuals
+|-- assets/                            # Workflow and validation figures
 |-- Group5_BaoCaoNhapMonAI/            # Typst report source, bibliography, and figures
 |-- Group5_Notebook_IPYNB/             # Initial and continuation-training notebooks
 |-- HinhAnhBaoCao/                     # Report and presentation screenshots
@@ -148,12 +148,12 @@ python Group5_AppPYMoRongThucTe.py
 ```
 
 The local demonstration exposes `GET /health` and `POST /scan` on port `8765`.
-The bundled [allowlist file](AppPythonPlateGatePC/PlateGatePC/bien_so_duoc_phep.txt)
-contains the entries used in the demonstration.
+Add the synthetic value `DEMO001` through the app's allowlist panel, then run the
+following commands from PowerShell. The scan should return an allowed decision.
 
 ```powershell
 Invoke-RestMethod -Uri "http://127.0.0.1:8765/health"
-Invoke-RestMethod -Uri "http://127.0.0.1:8765/scan" -Method Post -ContentType "application/json" -Body '{"plate":"59A22256","score":0.99,"source":"manual-test"}'
+Invoke-RestMethod -Uri "http://127.0.0.1:8765/scan" -Method Post -ContentType "application/json" -Body '{"plate":"DEMO001","score":0.99,"source":"manual-test"}'
 ```
 
 ## Training Evidence and References
@@ -174,14 +174,14 @@ Paths in the notebooks reflect the original Kaggle or local environment and may 
 
 | Artifact | Review Purpose |
 |---|---|
-| [Seminar report PDF](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/Group5_BaoCaoSeminarNhapMonAI.pdf) | Project objective, method, results, and limitations |
-| [Seminar slide deck](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/Group5_SlideSeminarNhapMonAI.pptx) | Course presentation artifact |
-| [Python app archive](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/AppPythonYOLO_OCR.7z) | Desktop inference application package |
-| [PlateGate PC archive](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/AppPythonPlateGatePC.zip) | LAN demonstration package |
-| [Motion GIF](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/alpr-pipeline-motion.gif) | Line-free animated project summary |
-| [Review card SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/alpr-review-card.svg) | ASCII-safe detector and evidence summary |
-| [Portfolio SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/portfolio-motion.svg) | English project overview for stable embeds |
-| [Current source snapshot](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/NhapMonAI-source.zip) | Full tracked repository state, including Git LFS-backed project assets |
+| [Seminar report PDF](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/Group5_BaoCaoSeminarNhapMonAI.pdf) | Project objective, method, results, and limitations |
+| [Seminar slide deck](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/Group5_SlideSeminarNhapMonAI.pptx) | Course presentation |
+| [Python app archive](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/AppPythonYOLO_OCR.7z) | Desktop inference application |
+| [PlateGate PC archive](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/AppPythonPlateGatePC.zip) | LAN demonstration application |
+| [Workflow GIF](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/alpr-pipeline-motion.gif) | Animated recognition and gate workflow with a synthetic example |
+| [Detector results SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/alpr-review-card.svg) | Validation metrics for YOLO plate detection |
+| [Project overview SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/portfolio-motion.svg) | Tools and project components |
+| [Packaged source and models](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/NhapMonAI-source.zip) | Application source snapshot with Git LFS assets included |
 
 ## Limitations
 
@@ -198,11 +198,7 @@ No. It is an academic detector, OCR, desktop inference, and LAN demonstration pr
 
 **Where should a reviewer begin?**
 
-Open the latest release, review the metric table and evidence gallery, then inspect the continuation-training notebook and seminar report.
-
-**Why are the GitHub visuals line-free?**
-
-The SVG and GIF assets avoid decorative connector paths so labels remain unobstructed at desktop and narrow widths.
+Start with the metric table and screenshots, then open the continuation-training notebook and seminar report for the method and results.
 
 **Are all large files included?**
 
@@ -210,15 +206,7 @@ Yes. The tracked repository contains the project subfolders and academic artifac
 
 ## Team
 
-| Student ID | Name | Public Record |
-|---|---|---|
-| `22207043` | Mai Xuan Khang | Group 05 member |
-| `22207106` | Truong Quang Vu | Group 05 member |
-| `22207112` | Ly Phi Hung | Group 05 member |
-| `22207063` | Van Dinh Nam | Group 05 member |
-| `22207062` | Tran Si Nam | Group 05 member |
-| `22207056` | [Luong Hai Long](https://github.com/lhlizdabezt) | Repository maintenance, Kaggle evidence, Python app contribution, PlateGate contribution, release packaging, and portfolio documentation |
-| `22207066` | Le Tan Phi Pha | Group 05 member |
+Group 05 members were Mai Xuan Khang, Truong Quang Vu, Ly Phi Hung, Van Dinh Nam, Tran Si Nam, [Luong Hai Long](https://github.com/lhlizdabezt), and Le Tan Phi Pha.
 
 ## Contact
 
@@ -227,7 +215,6 @@ Yes. The tracked repository contains the project subfolders and academic artifac
 | GitHub | [github.com/lhlizdabezt](https://github.com/lhlizdabezt) |
 | LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
 | Work email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Student email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) |
 | Phone | [+84 988 114 708](tel:+84988114708) |
 | Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
 | Instagram | [instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |

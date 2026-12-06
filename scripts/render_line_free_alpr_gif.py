@@ -32,20 +32,19 @@ def rounded(draw: ImageDraw.ImageDraw, box, radius, fill, outline=None, width=1)
 def centered(draw: ImageDraw.ImageDraw, box, text, fnt, fill):
     left, top, right, bottom = box
     bbox = draw.textbbox((0, 0), text, font=fnt)
-    x = left + (right - left - (bbox[2] - bbox[0])) / 2
-    y = top + (bottom - top - (bbox[3] - bbox[1])) / 2 - 1
+    x = (left + right - bbox[0] - bbox[2]) / 2
+    y = (top + bottom - bbox[1] - bbox[3]) / 2
     draw.text((x, y), text, font=fnt, fill=fill)
 
 
 def add_card(draw, x, y, w, h, label, small, color, phase):
-    lift = int(4 * math.sin(phase))
     glow = int(40 + 28 * (math.sin(phase) + 1))
     shadow = (0, 0, 0, 80)
-    rounded(draw, (x + 4, y + 8 + lift, x + w + 4, y + h + 8 + lift), 22, shadow)
-    rounded(draw, (x, y + lift, x + w, y + h + lift), 22, (17, 24, 39, 245), (color[0], color[1], color[2], 190), 2)
-    rounded(draw, (x + 16, y + 18 + lift, x + w - 16, y + 54 + lift), 16, (color[0], color[1], color[2], glow))
-    centered(draw, (x + 18, y + 16 + lift, x + w - 18, y + 58 + lift), label, CARD_TITLE, (248, 250, 252, 255))
-    centered(draw, (x + 12, y + 66 + lift, x + w - 12, y + h - 14 + lift), small, CARD_SMALL, (203, 213, 225, 255))
+    rounded(draw, (x + 4, y + 8, x + w + 4, y + h + 8), 22, shadow)
+    rounded(draw, (x, y, x + w, y + h), 22, (17, 24, 39, 245), (color[0], color[1], color[2], 190), 2)
+    rounded(draw, (x + 16, y + 18, x + w - 16, y + 54), 16, (color[0], color[1], color[2], glow))
+    centered(draw, (x + 18, y + 18, x + w - 18, y + 54), label, CARD_TITLE, (248, 250, 252, 255))
+    centered(draw, (x + 12, y + 59, x + w - 12, y + h - 5), small, CARD_SMALL, (203, 213, 225, 255))
 
 
 def make_frame(index: int) -> Image.Image:
@@ -62,22 +61,21 @@ def make_frame(index: int) -> Image.Image:
 
     rounded(draw, (22, 22, WIDTH - 22, HEIGHT - 22), 26, (15, 23, 42, 210), (56, 189, 248, 65), 1)
     draw.text((42, 38), "NhapMonAI - Vietnamese License Plate Recognition", font=TITLE, fill=(241, 245, 249, 255))
-    draw.text((43, 74), "Line-free ALPR evidence: detector, OCR, desktop app and LAN gate prototype", font=SUBTITLE, fill=(186, 230, 253, 255))
+    draw.text((43, 74), "Plate detection and text recognition for a desktop app and LAN gate demo", font=SUBTITLE, fill=(186, 230, 253, 255))
 
     cards = [
         (44, 112, 166, 82, "Input", "image or video", (59, 130, 246), phase),
         (256, 112, 166, 82, "YOLO", "plate detector", (20, 184, 166), phase + 0.8),
-        (478, 112, 166, 82, "OCR", "text cleanup", (249, 115, 22), phase + 1.6),
-        (690, 112, 166, 82, "Gate", "allow-list demo", (168, 85, 247), phase + 2.4),
+        (478, 112, 166, 82, "OCR", "text recognition", (249, 115, 22), phase + 1.6),
+        (690, 112, 166, 82, "Gate", "allowlist demo", (168, 85, 247), phase + 2.4),
     ]
     for args in cards:
         add_card(draw, *args)
 
-    rounded(draw, (346, 222, 556, 266), 12, (226, 232, 240, 255), (59, 130, 246, 220), 2)
-    rounded(draw, (356, 231, 386, 257), 4, (37, 99, 235, 255))
-    draw.text((398, 231), "59A-222.56", font=VALUE, fill=(15, 23, 42, 255))
-    draw.text((44, 238), "Validation mAP50: 0.99450", font=CAPTION, fill=(203, 213, 225, 255))
-    draw.text((648, 238), "Output: annotated media and CSV", font=CAPTION, fill=(203, 213, 225, 255))
+    rounded(draw, (346, 222, 554, 266), 12, (226, 232, 240, 255), (59, 130, 246, 220), 2)
+    centered(draw, (354, 226, 546, 262), "DEMO 001", VALUE, (15, 23, 42, 255))
+    draw.text((44, 238), "Detector validation mAP50: 99.45%", font=CAPTION, fill=(203, 213, 225, 255))
+    draw.text((648, 238), "Annotated media and CSV output", font=CAPTION, fill=(203, 213, 225, 255))
     return img.convert("P", palette=Image.Palette.ADAPTIVE)
 
 
