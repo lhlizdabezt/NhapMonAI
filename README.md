@@ -134,16 +134,22 @@ python -m pip install -r requirements.txt
 python Group5_AppPython_YOLO_OCR.py
 ```
 
-Windows users may instead run `AppPythonYOLO_OCR/run_Group5_AppPython_YOLO_OCR.bat`.
+On Windows, run [the launcher](AppPythonYOLO_OCR/run_Group5_AppPython_YOLO_OCR.bat)
+from File Explorer after the Git LFS download finishes.
 
 ### 4. Start the PlateGate PC demonstration
+
+Open a second terminal in the repository root. The PlateGate interface uses
+Tkinter and can run independently of the detector application.
 
 ```bash
 cd AppPythonPlateGatePC/PlateGatePC
 python Group5_AppPYMoRongThucTe.py
 ```
 
-The local demonstration exposes `GET /health` and `POST /scan` on port `8765`. Its `bien_so_duoc_phep.txt` file provides the project allow list.
+The local demonstration exposes `GET /health` and `POST /scan` on port `8765`.
+The bundled [allowlist file](AppPythonPlateGatePC/PlateGatePC/bien_so_duoc_phep.txt)
+contains the entries used in the demonstration.
 
 ```powershell
 Invoke-RestMethod -Uri "http://127.0.0.1:8765/health"
