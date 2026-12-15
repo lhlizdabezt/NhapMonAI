@@ -1,8 +1,7 @@
-# Recognition workflow and validation figures
+# Verify the license plate detector results
 
-- Updated the animated workflow with a synthetic plate value and fixed label positions.
-- Specified the validation split in the detector results figure and annotated the role of the separate OCR and gate demonstrations.
-- Kept named team credit in the README and removed institutional student IDs from the contributor list.
-- Added a synthetic allowlist example for local PlateGate testing.
+The continuation notebook records 9,463 validation images and 13,712 annotated plates. The README now separates the epoch 25 summary from the subsequent validation of the saved checkpoint. Both round to 99.45% mAP at 0.50 IoU for plate detection. The notebook does not measure character recognition accuracy.
 
-Download the applications, seminar report, slide deck, and packaged models from [v1.1.3](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.3). To regenerate this release's GIF, install Pillow and run `python scripts/render_line_free_alpr_gif.py` on Windows with Segoe UI installed.
+Run `python scripts/check_detector_results.py` from the repository root to check both outputs. The downloadable ZIP contains the same script, the saved notebook, instructions, and the expected JSON output. The check uses only the Python standard library and never runs a notebook cell.
+
+The [application and report downloads](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.3) and [workflow illustrations](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.4) are unchanged. The example in the README uses a synthetic plate.

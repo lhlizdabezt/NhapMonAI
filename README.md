@@ -1,77 +1,47 @@
 # Vietnamese Automatic License Plate Recognition with YOLO and OCR
 
-<p align="center">
-  <img src="assets/portfolio-motion.svg" alt="Vietnamese ALPR project overview" width="900" />
-</p>
+Our seven-person team built a desktop application that reads Vietnamese license plates in images and video. A YOLO detector locates each plate. The app crops the image and passes it to an optical character recognition (OCR) engine. A separate PlateGate demo checks the resulting text against a local list of allowed plates.
+
+[Luong Hai Long](https://github.com/lhlizdabezt) and one teammate co-developed the desktop app and the PlateGate PC demo. Long also maintained the Kaggle notebooks and packaged the applications and reports. Group 05 completed the project for Introduction to Artificial Intelligence at VNUHCM - University of Science.
+
+[Check the detector results](#detector-validation) | [Run the desktop demo](#reproduce-the-desktop-demonstration) | [Download the report and applications](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.3)
 
 <p align="center">
-  <a href="https://github.com/lhlizdabezt/NhapMonAI/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/NhapMonAI?style=for-the-badge&logo=github&label=Release" alt="Latest NhapMonAI release" /></a>
-  <a href="https://github.com/lhlizdabezt/NhapMonAI/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/NhapMonAI?style=for-the-badge&logo=git&label=Tag" alt="Latest NhapMonAI tag" /></a>
-  <img src="https://img.shields.io/badge/Python-YOLO%20%7C%20OCR-2563EB?style=for-the-badge&logo=python&logoColor=white" alt="Python YOLO and OCR" />
-  <img src="https://img.shields.io/badge/Status-Academic%20Prototype-0F766E?style=for-the-badge" alt="Academic prototype status" />
+  <img src="assets/alpr-pipeline-motion.gif" alt="A synthetic plate passes through detection, text recognition, and a local gate check" width="900" />
 </p>
+
+## How the demo works
+
+The Python app uses OpenCV for images and video. Ultralytics YOLO returns bounding boxes for potential plates. FastALPR DefaultOCR or fast-plate-ocr reads each crop. The app normalizes the text before displaying the result. PlateGate receives a plate string over HTTP and returns a decision. The desktop app can run without the gate demo.
+
+## Detector validation
+
+The [continuation notebook](Group5_Notebook_IPYNB/Group5_Notebook02_ContinuationTraining.ipynb) evaluates YOLOv9s on **9,463 validation images with 13,712 annotated plates**. The final epoch, 25, had the highest mean average precision (mAP) across intersection over union (IoU) thresholds from 0.50 through 0.95. The notebook also evaluated the saved `best.pt` checkpoint in a separate call. The two outputs differ slightly.
+
+| Metric | Epoch 25 summary | Separate checkpoint validation |
+| --- | ---: | ---: |
+| Precision | 0.99448 | 0.99433 |
+| Recall | 0.99373 | 0.99358 |
+| mAP at IoU 0.50 | 0.99450 | 0.99449 |
+| mAP at IoU 0.50 to 0.95 | 0.77006 | 0.77010 |
+
+Both runs round to **99.45% mAP at IoU 0.50**. This measures how well the detector located plates. Neither run measured exact plate transcription or the accuracy of gate decisions.
 
 <p align="center">
-  <img src="assets/alpr-review-card.svg" alt="Detector metrics and project evidence summary" width="900" />
+  <img src="assets/alpr-review-card.svg" alt="Epoch 25 validation results for the single-class license plate detector" width="900" />
 </p>
 
-<p align="center">
-  <img src="assets/alpr-pipeline-motion.gif" alt="License plate workflow from image or video input through detection, recognition, and a gate demo with a synthetic plate" width="900" />
-</p>
+### Check the saved results
 
-## Project Summary
+Run this command from the repository root with Python 3.10 or later. It needs only the standard library.
 
-`NhapMonAI` is a Group 05 course project for Vietnamese automatic license plate recognition. It combines a YOLO plate detector, OCR processing with FastALPR and fast-plate-ocr concepts, a Python desktop application, and a LAN-based PlateGate demonstration. The repository preserves the notebooks, checkpoints, source code, reports, presentation, screenshots, and versioned release assets used to review the work.
-
-| Field | Details |
-|---|---|
-| Course | Introduction to Artificial Intelligence |
-| Faculty | Faculty of Electronics and Telecommunications, VNUHCM - University of Science |
-| Class context | `22DTV_CLC1`, Group 05 |
-| Status | Completed academic prototype and public portfolio archive |
-| Main stack | Python, PyTorch, Ultralytics YOLO, OpenCV, FastALPR, fast-plate-ocr, FFmpeg, Tkinter, Jupyter Notebook, Kaggle, Typst |
-| Maintainer | [Luong Hai Long](https://github.com/lhlizdabezt) |
-| Downloads | [Application and report archive](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.3), [current visuals](https://github.com/lhlizdabezt/NhapMonAI/releases/latest) |
-
-## Scope and Contribution
-
-This is a seven-member academic project. Luong Hai Long co-developed the Python desktop application and PlateGate PC demonstration, maintained the Kaggle training evidence, and prepared the public repository, release package, and visual documentation. The repository does not assign unverified individual contributions to other members.
-
-The system is an academic prototype, not a production traffic-enforcement product. Reported metrics apply to the project validation set; they do not establish OCR accuracy or operational reliability under every camera, plate, weather, or lighting condition.
-
-## System Pipeline
-
-```mermaid
-flowchart LR
-  A[Image or video] --> B[YOLO plate detector]
-  B --> C[Plate crop]
-  C --> D[OCR and text normalization]
-  D --> E[Annotated result]
-  D --> F[PlateGate LAN demo]
+```bash
+python scripts/check_detector_results.py
 ```
 
-| Stage | Engineering Function |
-|---|---|
-| Detection | Locates candidate license plates and returns bounding boxes |
-| Cropping | Extracts plate regions for OCR processing |
-| Recognition | Reads candidate text and applies project normalization rules |
-| Desktop output | Displays and saves annotated image or video results |
-| Gate demonstration | Sends a plate string to a local allow-list workflow over HTTP |
+The [script](scripts/check_detector_results.py) reads the saved notebook output as JSON and prints the two records. It exits with an error if the counts or the metrics rounded to five decimal places differ from the table. It does not execute notebook cells, download images, or run inference. The Kaggle notebook documents the original training environment.
 
-## Quantitative Results
-
-The continuation-training checkpoint reports the following detector results on the project validation set:
-
-| Metric | Result |
-|---|---:|
-| Precision | `0.99448` |
-| Recall | `0.99373` |
-| mAP50 | `0.99450` |
-| mAP50-95 | `0.77006` |
-
-The detector metrics are not OCR metrics. Review the notebook outputs, confusion matrices, and report discussion before comparing these values with another dataset or deployment.
-
-## Visual Evidence
+## Application screenshots and training curves
 
 | Python Desktop Application | Video Inference Output |
 |---|---|
@@ -81,7 +51,7 @@ The detector metrics are not OCR metrics. Review the notebook outputs, confusion
 |---|---|
 | ![YOLO continuation-training result curves](Group5_BaoCaoNhapMonAI/assets/results_continue_v65.png) | ![YOLO detector confusion matrix](Group5_BaoCaoNhapMonAI/assets/confusion_matrix.png) |
 
-| OCR Demonstration | Checkpoint Continuation Evidence |
+| OCR Demonstration | Training from a checkpoint |
 |---|---|
 | ![OCR demonstration on a detected Vietnamese license plate](Group5_BaoCaoNhapMonAI/assets/ocr_demo_01.png) | ![Training continuation from the project checkpoint](Group5_BaoCaoNhapMonAI/assets/25EpochContiniousCheckpoint.png) |
 
@@ -89,7 +59,7 @@ The detector metrics are not OCR metrics. Review the notebook outputs, confusion
 |---|---|
 | ![Mobile scan demonstration for the PlateGate workflow](Group5_BaoCaoNhapMonAI/assets/android_gate_scan_demo.jpg) | ![PlateGate PC allow-list control demonstration](Group5_BaoCaoNhapMonAI/assets/pc_gate_control_demo.png) |
 
-## Repository Guide
+## Repository guide
 
 ```text
 NhapMonAI/
@@ -101,8 +71,9 @@ NhapMonAI/
 |-- Group5_Notebook_IPYNB/             # Initial and continuation-training notebooks
 |-- HinhAnhBaoCao/                     # Report and presentation screenshots
 |-- Group5_BaoCaoSeminarNhapMonAI.pdf  # Seminar report
-|-- Typst_Guide.pdf                    # Typst reference used with the report workflow
+|-- Typst Guide.pdf                    # Typst reference used with the report workflow
 |-- v65.pt                             # Detector checkpoint
+|-- scripts/                           # Saved validation check and GIF renderer
 |-- RELEASE_NOTES.md                   # Current release scope and verification record
 `-- README.md
 ```
@@ -122,20 +93,22 @@ git lfs pull
 
 ### 2. Install the Python dependencies
 
-```bash
+Use Windows Command Prompt for this step and keep the same window open for step 3.
+
+```bat
 cd AppPythonYOLO_OCR
-python -m pip install --upgrade pip
+python -m venv .venv
+.venv\Scripts\activate.bat
 python -m pip install -r requirements.txt
 ```
 
 ### 3. Start the desktop application
 
-```bash
+```bat
 python Group5_AppPython_YOLO_OCR.py
 ```
 
-On Windows, run [the launcher](AppPythonYOLO_OCR/run_Group5_AppPython_YOLO_OCR.bat)
-from File Explorer after the Git LFS download finishes.
+Check the selected detector file before opening an image or video. The app can load different checkpoints. A local file named `best.pt` alone does not establish that it matches the notebook run.
 
 ### 4. Start the PlateGate PC demonstration
 
@@ -156,21 +129,21 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8765/health"
 Invoke-RestMethod -Uri "http://127.0.0.1:8765/scan" -Method Post -ContentType "application/json" -Body '{"plate":"DEMO001","score":0.99,"source":"manual-test"}'
 ```
 
-## Training Evidence and References
+## Notebooks and references
 
 | Resource | Purpose |
 |---|---|
 | [`Group5_Notebook01_FirstTraining.ipynb`](Group5_Notebook_IPYNB/Group5_Notebook01_FirstTraining.ipynb) | Initial YOLO training run |
 | [`Group5_Notebook02_ContinuationTraining.ipynb`](Group5_Notebook_IPYNB/Group5_Notebook02_ContinuationTraining.ipynb) | Continuation training from a checkpoint |
-| [`group-5-vietnamese-license-plates-detection-lhl.ipynb`](AppPythonYOLO_OCR/group-5-vietnamese-license-plates-detection-lhl.ipynb) | Kaggle-style training and output trace |
-| [Kaggle profile](https://www.kaggle.com/luonghailong/code) | Original training workspace; this repository keeps the stable notebook copy |
-| [Project dataset folder](https://drive.google.com/drive/folders/1xBDnh_NdHC5JePgazb0ZRDhu6Jpbo3sT?usp=drive_link) | Group dataset storage; access depends on sharing settings |
+| [`group-5-vietnamese-license-plates-detection-lhl.ipynb`](AppPythonYOLO_OCR/group-5-vietnamese-license-plates-detection-lhl.ipynb) | Earlier training log |
+| [Kaggle profile](https://www.kaggle.com/luonghailong/code) | Training workspace |
+| [Project dataset folder](https://drive.google.com/drive/folders/1xBDnh_NdHC5JePgazb0ZRDhu6Jpbo3sT?usp=drive_link) | Dataset access depends on sharing settings |
 | [FastALPR](https://github.com/ankandrew/fast-alpr) | ALPR framework reference |
 | [fast-plate-ocr](https://github.com/ankandrew/fast-plate-ocr) | OCR component reference |
 
 Paths in the notebooks reflect the original Kaggle or local environment and may require adjustment on another computer.
 
-## Reports and Release Assets
+## Reports and downloads
 
 | Artifact | Review Purpose |
 |---|---|
@@ -178,31 +151,28 @@ Paths in the notebooks reflect the original Kaggle or local environment and may 
 | [Seminar slide deck](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/Group5_SlideSeminarNhapMonAI.pptx) | Course presentation |
 | [Python app archive](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/AppPythonYOLO_OCR.7z) | Desktop inference application |
 | [PlateGate PC archive](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/AppPythonPlateGatePC.zip) | LAN demonstration application |
-| [Workflow GIF](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/alpr-pipeline-motion.gif) | Animated recognition and gate workflow with a synthetic example |
-| [Detector results SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/alpr-review-card.svg) | Validation metrics for YOLO plate detection |
-| [Project overview SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/latest/download/portfolio-motion.svg) | Tools and project components |
+| [Workflow GIF](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.4/alpr-pipeline-motion.gif) | Animated recognition and gate workflow with a synthetic example |
+| [Detector results SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.4/alpr-review-card.svg) | Validation metrics for YOLO plate detection |
+| [Project overview SVG](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.4/portfolio-motion.svg) | Tools and project components |
 | [Packaged source and models](https://github.com/lhlizdabezt/NhapMonAI/releases/download/v1.1.3/NhapMonAI-source.zip) | Application source snapshot with Git LFS assets included |
 
-## Limitations
+## Frequently asked questions
 
-- Recognition quality depends on plate visibility, image resolution, viewing angle, lighting, occlusion, and plate layout.
-- Dataset access and notebook paths can require permission or local path changes.
-- The PlateGate component demonstrates a local LAN workflow; it is not a hardened access-control service.
-- The repository has no open-source license. Treat it as a public academic portfolio archive unless a license is added later.
+**Can the application read every plate it detects?**
 
-## Frequently Asked Questions
+Glare, motion blur, occlusion, and steep viewing angles can leave a plate legible enough for localization but unreadable to the OCR engine. Compare the crop with its transcription to distinguish a detection error from a reading error.
 
-**Is this a production ALPR system?**
+**What does a successful PlateGate test show?**
 
-No. It is an academic detector, OCR, desktop inference, and LAN demonstration project.
+The example checks that the local application receives a synthetic plate and looks it up correctly. It does not test a camera, a physical gate, or real traffic. Use a private test network.
 
-**Where should a reviewer begin?**
+**Why is a checkpoint a small text file?**
 
-Start with the metric table and screenshots, then open the continuation-training notebook and seminar report for the method and results.
+Git LFS may have checked out a pointer. Run `git lfs pull` and then `git lfs fsck` from the repository root. The [application archives](https://github.com/lhlizdabezt/NhapMonAI/releases/tag/v1.1.3) provide an alternative download. Dataset permissions are separate.
 
-**Are all large files included?**
+**Where is the code license?**
 
-Yes. The tracked repository contains the project subfolders and academic artifacts; Git LFS stores the designated large binaries and archives.
+This academic repository has no project-wide open-source license. Third-party packages and data have their own terms.
 
 ## Team
 
